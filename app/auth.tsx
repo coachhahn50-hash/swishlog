@@ -44,8 +44,11 @@ export default function AuthScreen() {
         });
         if (error) throw error;
         
-        if (data.user) {
-          Alert.alert('Success', 'Account created! Please check your email for verification.');
+        if (data.session) {
+          // Email confirmation is off — user is auto-logged in
+          router.replace('/(tabs)');
+        } else if (data.user) {
+          Alert.alert('Success', 'Account created! Check your email for verification.');
           setIsLogin(true);
         }
       }
